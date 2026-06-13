@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison de L'Épi - Premium Artisan Bakery</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F4EB',
+                            200: '#EFECE1',
+                            300: '#E2DDC8',
+                        },
+                        bakery: {
+                            brown: '#4A3525',
+                            lightBrown: '#8B5E3C',
+                            gold: '#D4AF37',
+                            softGold: '#C5A059',
+                            dark: '#1C120C',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Premium Styles and Theme Variables */
+        :root {
+            --cream-bg: #FDFBF7;
+            --cream-card: #F7F4EB;
+            --primary-brown: #4A3525;
+            --accent-gold: #D4AF37;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--primary-brown);
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Smooth scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1ECE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B5E3C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4A3525;
+        }
+
+        /* Glassmorphism utility */
+        .glass-premium {
+            background: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 94, 60, 0.1);
+        }
+
+        .dark .glass-premium {
+            background: rgba(28, 18, 12, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        /* Hover Glow & Scale Animations */
+        .premium-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(139, 94, 60, 0.15), 0 10px 10px -5px rgba(139, 94, 60, 0.1);
+        }
+
+        /* Custom Wave animation for success checkmark */
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+        .animate-check {
+            stroke-dasharray: 80;
+            stroke-dashoffset: 80;
+            animation: drawCheck 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Hero bread illustration floating styling */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 dark:bg-[#150D08] dark:text-cream-50 transition-colors duration-300">
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-cream-50 dark:bg-bakery-dark transition-opacity duration-500">
+        <div class="relative flex flex-col items-center">
+            <!-- Animated Bakery Flour Wheel / Loader -->
+            <div class="w-16 h-16 border-4 border-bakery-softGold border-t-bakery-brown rounded-full animate-spin mb-4"></div>
+            <h1 class="font-serif text-3xl font-semibold tracking-wider text-bakery-brown dark:text-cream-100">Maison de L'Épi</h1>
+            <p class="text-sm tracking-widest text-bakery-lightBrown dark:text-bakery-softGold uppercase mt-1">Artisanal Bakery & Patisserie</p>
+        </div>
+    </div>
+
+    <!-- Sticky Header Navigation -->
+    <header class="sticky top-0 z-50 w-full transition-all duration-300 glass-premium shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Branding/Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <span class="text-2xl sm:text-3xl font-serif font-bold text-bakery-brown dark:text-bakery-softGold tracking-wide">
+                        L'Épi<span class="text-bakery-softGold dark:text-cream-100">.</span>
+                    </span>
+                </div>
+
+                <!-- Navigation Tabs (Desktop) -->
+                <nav class="hidden md:flex space-x-8 font-medium tracking-wide">
+                    <button onclick="navigateTo('home')" class="nav-link text-bakery-brown hover:text-bakery-lightBrown dark:text-cream-100 dark:hover:text-bakery-softGold py-2 transition-colors">Home</button>
+                    <button onclick="navigateTo('shop')" class="nav-link text-bakery-brown hover:text-bakery-lightBrown dark:text-cream-100 dark:hover:text-bakery-softGold py-2 transition-colors">Artisanal Menu</button>
+                    <button onclick="openConfigModal()" class="nav-link text-bakery-brown hover:text-bakery-lightBrown dark:text-cream-100 dark:hover:text-bakery-softGold py-2 transition-colors flex items-center gap-1">
+                        <i data-lucide="settings" class="w-4 h-4"></i> Setup EmailJS
+                    </button>
+                </nav>
+
+                <!-- Actions (Theme Toggle, Search, Cart Button) -->
+                <div class="flex items-center space-x-3 sm:space-x-5">
+                    <!-- Dark/Light Mode Trigger -->
+                    <button onclick="toggleThemeMode()" class="p-2.5 rounded-full hover:bg-cream-200 dark:hover:bg-bakery-brown text-bakery-brown dark:text-cream-100 transition-colors" aria-label="Toggle Theme">
+                        <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+                    </button>
+
+                    <!-- Cart Floating / Sticky Trigger inside Header -->
+                    <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-full hover:bg-cream-200 dark:hover:bg-bakery-brown text-bakery-brown dark:text-cream-100 transition-colors">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 flex items-center justify-center bg-bakery-gold text-white font-bold text-xs rounded-full h-5 w-5 border-2 border-cream-50 dark:border-bakery-dark scale-90 transition-transform duration-300">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-full hover:bg-cream-200 dark:hover:bg-bakery-brown text-bakery-brown dark:text-cream-100">
+                        <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-cream-200 dark:border-bakery-brown bg-cream-50 dark:bg-bakery-dark transition-all duration-300">
+            <div class="px-4 pt-4 pb-6 space-y-3">
+                <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-2 font-serif text-lg text-bakery-brown dark:text-cream-100">Home</button>
+                <button onclick="navigateTo('shop'); toggleMobileMenu()" class="block w-full text-left py-2 font-serif text-lg text-bakery-brown dark:text-cream-100">Artisanal Menu</button>
+                <button onclick="openConfigModal(); toggleMobileMenu()" class="block w-full text-left py-2 font-serif text-lg text-bakery-brown dark:text-cream-100 flex items-center gap-2">
+                    <i data-lucide="settings" class="w-5 h-5"></i> Setup EmailJS
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[10000] flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- MAIN APP WRAPPER -->
+    <main class="min-h-[calc(100vh-80px)]">
+
+        <!-- ================= PAGE 1: HOME PAGE ================= -->
+        <section id="page-home" class="page-view animate-fade-in">
+            <!-- Hero Canvas -->
+            <div class="relative overflow-hidden py-12 lg:py-24 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-7xl mx-auto lg:grid lg:grid-cols-12 lg:gap-12 items-center">
+                    <!-- Copywriter Section -->
+                    <div class="lg:col-span-6 z-10 space-y-6">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-cream-200 dark:bg-bakery-brown text-bakery-lightBrown dark:text-bakery-softGold">
+                            ✨ Daily Freshly Baked From The Heart
+                        </span>
+                        <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight text-bakery-brown dark:text-cream-50">
+                            Where Love Meets <br>
+                            <span class="text-bakery-softGold italic">Artisanal Flour</span>
+                        </h1>
+                        <p class="text-lg text-bakery-lightBrown dark:text-cream-300 max-w-lg">
+                            Indulge in our exquisite range of stone-milled sourdoughs, buttery croissants, and elegant custom-designed pastries crafted by master French patissiers.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="navigateTo('shop')" class="px-8 py-4 rounded-full bg-bakery-brown dark:bg-bakery-softGold hover:bg-bakery-lightBrown dark:hover:bg-bakery-gold text-white font-medium shadow-md transition-all">
+                                Explore Our Menu
+                            </button>
+                            <button onclick="scrollToFeatured()" class="px-8 py-4 rounded-full border border-bakery-brown dark:border-bakery-softGold text-bakery-brown dark:text-bakery-softGold font-medium hover:bg-cream-200 dark:hover:bg-bakery-brown transition-all">
+                                Learn Our Philosophy
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Visual Floating Showcase -->
+                    <div class="lg:col-span-6 mt-12 lg:mt-0 relative flex justify-center items-center">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-cream-300 to-transparent dark:from-bakery-brown dark:to-transparent opacity-30 rounded-full blur-3xl w-72 h-72 mx-auto"></div>
+                        <!-- Hero Bakery Illustration -->
+                        <div class="relative animate-float">
+                            <svg class="w-80 h-80 sm:w-[450px] sm:h-[450px]" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="250" cy="250" r="180" fill="#EADFCE" class="dark:fill-[#2d1e15]" />
+                                <!-- Croissant Path Illustration -->
+                                <path d="M120 280 C150 180, 350 180, 380 280" stroke="#8B5E3C" stroke-width="12" stroke-linecap="round" />
+                                <path d="M150 270 C175 190, 325 190, 350 270" stroke="#D4AF37" stroke-width="24" stroke-linecap="round" />
+                                <path d="M190 260 C210 200, 290 200, 310 260" stroke="#4A3525" stroke-width="14" stroke-linecap="round" />
+                                <!-- Wheat Stem -->
+                                <path d="M250 100 L250 400" stroke="#C5A059" stroke-width="4" stroke-dasharray="8 8" />
+                                <circle cx="250" cy="120" r="12" fill="#D4AF37" />
+                                <circle cx="230" cy="150" r="10" fill="#C5A059" />
+                                <circle cx="270" cy="150" r="10" fill="#C5A059" />
+                                <circle cx="230" cy="190" r="10" fill="#C5A059" />
+                                <circle cx="270" cy="190" r="10" fill="#C5A059" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Highlights Section -->
+            <div class="py-16 bg-cream-100 dark:bg-[#1A110B]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="flex items-start space-x-4 p-6 rounded-2xl bg-cream-50 dark:bg-bakery-dark">
+                            <div class="p-3 bg-cream-200 dark:bg-bakery-brown rounded-xl text-bakery-softGold">
+                                <i data-lucide="wheat" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-lg font-semibold text-bakery-brown dark:text-cream-100">100% Organic Flour</h3>
+                                <p class="text-sm text-bakery-lightBrown dark:text-cream-300 mt-1">Our flours are sourced from ecological local farms and milled to retain high nutritional content.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 p-6 rounded-2xl bg-cream-50 dark:bg-bakery-dark">
+                            <div class="p-3 bg-cream-200 dark:bg-bakery-brown rounded-xl text-bakery-softGold">
+                                <i data-lucide="hourglass" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-lg font-semibold text-bakery-brown dark:text-cream-100">36-Hour Fermentation</h3>
+                                <p class="text-sm text-bakery-lightBrown dark:text-cream-300 mt-1">Slow rising guarantees deeper flavors, better digestion, and exceptional crispy artisan crusts.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 p-6 rounded-2xl bg-cream-50 dark:bg-bakery-dark">
+                            <div class="p-3 bg-cream-200 dark:bg-bakery-brown rounded-xl text-bakery-softGold">
+                                <i data-lucide="truck" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-lg font-semibold text-bakery-brown dark:text-cream-100">Fresh Local Delivery</h3>
+                                <p class="text-sm text-bakery-lightBrown dark:text-cream-300 mt-1">Order by midnight to enjoy bakery pastries delivered warm to your doorstep the next morning.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Handpicked Best Sellers -->
+            <div id="featured-philosophy" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-xl mx-auto mb-12">
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-bakery-brown dark:text-cream-100">Artisan's Best Sellers</h2>
+                    <div class="h-1 w-16 bg-bakery-softGold mx-auto mt-3"></div>
+                    <p class="text-bakery-lightBrown dark:text-cream-300 mt-4 text-sm sm:text-base">Experience the standard-setting favorites of our Parisian pastry community.</p>
+                </div>
+
+                <!-- Showcase container -->
+                <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Rendered Dynamically in JavaScript -->
+                </div>
+
+                <div class="text-center mt-12">
+                    <button onclick="navigateTo('shop')" class="px-8 py-3.5 border-2 border-bakery-brown dark:border-bakery-softGold text-bakery-brown dark:text-bakery-softGold hover:bg-bakery-brown hover:text-white dark:hover:bg-bakery-softGold dark:hover:text-bakery-dark font-medium rounded-full transition-all duration-300">
+                        View Entire Patisserie Collection
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: ARTISANAL CATALOG PAGE ================= -->
+        <section id="page-shop" class="page-view hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Filter Section -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <h1 class="font-serif text-4xl font-bold text-bakery-brown dark:text-cream-100">Artisanal Bakery & Desserts</h1>
+                    <p class="text-bakery-lightBrown dark:text-cream-300 mt-2">Filter premium items & choose your fresh batch</p>
+                </div>
+
+                <!-- Search Input with Custom Icon styling -->
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="search-bar" onkeyup="handleSearch(event)" placeholder="Search freshly baked loaves, tarts..." 
+                           class="w-full pl-11 pr-4 py-3.5 rounded-full border border-cream-300 dark:border-bakery-brown bg-cream-50 dark:bg-bakery-dark text-bakery-brown dark:text-cream-100 placeholder-bakery-lightBrown focus:ring-2 focus:ring-bakery-softGold outline-none transition-all">
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-bakery-lightBrown"></i>
+                </div>
+            </div>
+
+            <!-- Categories Dynamic Tabs Selector -->
+            <div class="flex flex-wrap gap-2 mb-10 overflow-x-auto pb-2 scrollbar-none">
+                <button onclick="filterCategory('All')" id="cat-All" class="category-btn active px-6 py-2.5 rounded-full font-medium text-sm transition-all shadow-sm">
+                    All Delicacies
+                </button>
+                <button onclick="filterCategory('Sourdough')" id="cat-Sourdough" class="category-btn px-6 py-2.5 rounded-full font-medium text-sm transition-all">
+                    Artisan Sourdoughs
+                </button>
+                <button onclick="filterCategory('Patisserie')" id="cat-Patisserie" class="category-btn px-6 py-2.5 rounded-full font-medium text-sm transition-all">
+                    French Patisseries
+                </button>
+                <button onclick="filterCategory('Viennoiserie')" id="cat-Viennoiserie" class="category-btn px-6 py-2.5 rounded-full font-medium text-sm transition-all">
+                    Viennoiserie & Croissants
+                </button>
+                <button onclick="filterCategory('Tarts')" id="cat-Tarts" class="category-btn px-6 py-2.5 rounded-full font-medium text-sm transition-all">
+                    Elegant Fruit Tarts
+                </button>
+            </div>
+
+            <!-- Main Shop Cards Grid -->
+            <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Rendered Dynamically via JS -->
+            </div>
+
+            <!-- Empty Catalog Fallback -->
+            <div id="shop-empty" class="hidden text-center py-24">
+                <div class="text-bakery-softGold mb-4 flex justify-center">
+                    <i data-lucide="cookie" class="w-16 h-16 animate-bounce"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-bakery-brown dark:text-cream-100">No Fresh Matches Found</h3>
+                <p class="text-bakery-lightBrown dark:text-cream-300 mt-2">Try checking another query or category refinement!</p>
+                <button onclick="resetFilters()" class="mt-6 px-6 py-2.5 rounded-full bg-bakery-brown text-white dark:bg-bakery-softGold dark:text-bakery-dark font-semibold">
+                    View All Items
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SHOPPING CART SLIDE DRAWER OVERLAY -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 bg-black/60 z-[999] backdrop-blur-sm hidden transition-opacity duration-300" onclick="toggleCartDrawer(false)"></div>
+    <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 max-w-md w-full bg-cream-50 dark:bg-bakery-dark z-[1000] shadow-2xl translate-x-full transition-transform duration-500 flex flex-col">
+        <div class="p-6 border-b border-cream-200 dark:border-bakery-brown flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="shopping-bag" class="w-6 h-6 text-bakery-softGold"></i>
+                <h2 class="font-serif text-2xl font-semibold text-bakery-brown dark:text-cream-100">Your Fresh Batch</h2>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full hover:bg-cream-200 dark:hover:bg-bakery-brown text-bakery-brown dark:text-cream-100">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Container (Scrollable) -->
+        <div id="cart-items-wrapper" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Rendered via JS -->
+        </div>
+
+        <!-- Sticky Summary / Checkout section -->
+        <div class="p-6 border-t border-cream-200 dark:border-bakery-brown bg-cream-100 dark:bg-[#1A110B] space-y-4">
+            <div class="flex justify-between items-center text-sm font-semibold text-bakery-lightBrown dark:text-cream-300">
+                <span>Subtotal (items ready for baking):</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <div class="flex justify-between items-center text-xs text-bakery-lightBrown dark:text-cream-300">
+                <span>Fragile packaging & local shipping:</span>
+                <span class="text-green-600 dark:text-green-400 font-medium">FREE</span>
+            </div>
+            <div class="h-[1px] bg-cream-300 dark:bg-bakery-brown"></div>
+            <div class="flex justify-between items-center font-bold text-lg text-bakery-brown dark:text-cream-50">
+                <span>Grand Total:</span>
+                <span id="cart-grandtotal" class="text-bakery-softGold">$0.00</span>
+            </div>
+
+            <button id="checkout-cta-btn" onclick="openCheckoutSection()" class="w-full py-4 rounded-xl bg-bakery-brown dark:bg-bakery-softGold hover:bg-bakery-lightBrown dark:hover:bg-bakery-gold text-white dark:text-bakery-dark font-semibold shadow-md transition-all flex items-center justify-center space-x-2">
+                <span>Place Order & Choose Delivery</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- PRODUCT QUICK VIEW MODAL POPUP -->
+    <div id="quick-view-overlay" class="fixed inset-0 bg-black/60 z-[2000] backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeQuickView()">
+        <div class="bg-cream-50 dark:bg-bakery-dark max-w-2xl w-full rounded-2xl overflow-hidden shadow-2xl relative transition-transform duration-300 scale-95" onclick="event.stopPropagation()">
+            <!-- Close trigger -->
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 p-2 bg-cream-50/80 dark:bg-bakery-dark/80 rounded-full hover:bg-cream-100 text-bakery-brown dark:text-cream-100 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Illustrated Product Aspect -->
+                <div class="bg-cream-100 dark:bg-[#1C120C] flex items-center justify-center p-6 relative">
+                    <span id="quick-tag" class="absolute top-4 left-4 px-3 py-1 bg-bakery-softGold text-white text-xs font-semibold rounded-full">Artisan Made</span>
+                    <div id="quick-svg-holder" class="w-52 h-52 sm:w-64 sm:h-64 flex items-center justify-center">
+                        <!-- Custom Dynamic SVG Inject -->
+                    </div>
+                </div>
+
+                <!-- Descriptive Information aspect -->
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span id="quick-category" class="text-xs uppercase tracking-widest text-bakery-softGold font-semibold">Category</span>
+                        <h2 id="quick-title" class="font-serif text-2xl sm:text-3xl font-bold text-bakery-brown dark:text-cream-100">Baguette</h2>
+                        <div class="flex items-center space-x-2">
+                            <div class="flex text-amber-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            </div>
+                            <span class="text-xs text-bakery-lightBrown dark:text-cream-300 font-medium">(24 Master Baker Reviews)</span>
+                        </div>
+                        <p id="quick-description" class="text-sm text-bakery-lightBrown dark:text-cream-300 leading-relaxed">Delicious fresh baked description details go here.</p>
+                        <div class="space-y-2">
+                            <span class="text-xs text-bakery-lightBrown dark:text-cream-300 block font-semibold">Key Flour Characteristics:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs px-2.5 py-1 bg-cream-200 dark:bg-bakery-brown rounded-full text-bakery-lightBrown dark:text-cream-300">Stone-milled Rye</span>
+                                <span class="text-xs px-2.5 py-1 bg-cream-200 dark:bg-bakery-brown rounded-full text-bakery-lightBrown dark:text-cream-300">Vegan Friendly</span>
+                                <span class="text-xs px-2.5 py-1 bg-cream-200 dark:bg-bakery-brown rounded-full text-bakery-lightBrown dark:text-cream-300">Yeast Free</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex items-center justify-between gap-4 border-t border-cream-200 dark:border-bakery-brown pt-6">
+                        <span id="quick-price" class="text-2xl font-serif font-bold text-bakery-brown dark:text-bakery-softGold">$0.00</span>
+                        <button id="quick-add-btn" class="flex-1 py-3.5 rounded-full bg-bakery-brown dark:bg-bakery-softGold text-white dark:text-bakery-dark hover:bg-bakery-lightBrown dark:hover:bg-bakery-gold font-semibold text-sm transition-all flex items-center justify-center space-x-2">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            <span>Add To Fresh Batch</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL OVERLAY (With integrated order summary) -->
+    <div id="checkout-overlay" class="fixed inset-0 bg-black/70 z-[3000] backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream-50 dark:bg-bakery-dark max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl relative my-8" onclick="event.stopPropagation()">
+            <!-- Close triggers -->
+            <button onclick="closeCheckoutSection()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-cream-200 dark:hover:bg-bakery-brown text-bakery-brown dark:text-cream-100 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Order Summary column -->
+                <div class="lg:col-span-5 bg-cream-100 dark:bg-[#1A110B] p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-cream-200 dark:border-bakery-brown">
+                    <h3 class="font-serif text-xl font-bold text-bakery-brown dark:text-cream-100 mb-6 flex items-center gap-2">
+                        <i data-lucide="clipboard-list" class="w-5 h-5 text-bakery-softGold"></i> Order Summary
+                    </h3>
+                    
+                    <div id="checkout-summary-list" class="space-y-4 max-h-[300px] overflow-y-auto pr-2">
+                        <!-- Dynamic items -->
+                    </div>
+
+                    <div class="h-[1px] bg-cream-300 dark:bg-bakery-brown my-6"></div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm text-bakery-lightBrown dark:text-cream-300">
+                            <span>Fresh Baked Goods</span>
+                            <span id="checkout-summary-subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-bakery-lightBrown dark:text-cream-300">
+                            <span>Premium Safe Shipping</span>
+                            <span class="text-green-600 dark:text-green-400 font-semibold">FREE</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-lg text-bakery-brown dark:text-cream-50 pt-2 border-t border-dashed border-cream-300 dark:border-bakery-brown">
+                            <span>Amount Due:</span>
+                            <span id="checkout-summary-total" class="text-bakery-softGold">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address & Information Form column -->
+                <form id="checkout-form" onsubmit="handleCheckoutSubmission(event)" class="lg:col-span-7 p-6 sm:p-8 space-y-5">
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-bakery-brown dark:text-cream-100">Delivery Information</h3>
+                        <p class="text-sm text-bakery-lightBrown dark:text-cream-300">Provide details for home warmth delivery tomorrow morning.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider font-semibold text-bakery-lightBrown dark:text-cream-300 mb-1.5" for="customer-name">Full Name</label>
+                            <input type="text" id="customer-name" required placeholder="Jean-Luc Picard" 
+                                   class="w-full px-4 py-3 rounded-lg border border-cream-300 dark:border-bakery-brown bg-cream-50 dark:bg-bakery-dark text-bakery-brown dark:text-cream-100 outline-none focus:ring-2 focus:ring-bakery-softGold">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider font-semibold text-bakery-lightBrown dark:text-cream-300 mb-1.5" for="customer-mobile">Mobile Number</label>
+                            <input type="tel" id="customer-mobile" required placeholder="+1 (555) 234-5678" 
+                                   class="w-full px-4 py-3 rounded-lg border border-cream-300 dark:border-bakery-brown bg-cream-50 dark:bg-bakery-dark text-bakery-brown dark:text-cream-100 outline-none focus:ring-2 focus:ring-bakery-softGold">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider font-semibold text-bakery-lightBrown dark:text-cream-300 mb-1.5" for="customer-address">Delivery Address</label>
+                            <textarea id="customer-address" required rows="3" placeholder="Apartment, Street Address, City, Zip Code" 
+                                      class="w-full px-4 py-3 rounded-lg border border-cream-300 dark:border-bakery-brown bg-cream-50 dark:bg-bakery-dark text-bakery-brown dark:text-cream-100 outline-none focus:ring-2 focus:ring-bakery-softGold"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider font-semibold text-bakery-lightBrown dark:text-cream-300 mb-1.5" for="customer-notes">Baker Notes (Optional)</label>
+                            <input type="text" id="customer-notes" placeholder="e.g. Leave sourdough unsliced, extra packaging details" 
+                                   class="w-full px-4 py-3 rounded-lg border border-cream-300 dark:border-bakery-brown bg-cream-50 dark:bg-bakery-dark text-bakery-brown dark:text-cream-100 outline-none focus:ring-2 focus:ring-bakery-softGold">
+                        </div>
+                    </div>
+
+                    <!-- Place Order Button -->
+                    <button type="submit" class="w-full py-4 mt-4 bg-bakery-brown dark:bg-bakery-softGold hover:bg-bakery-lightBrown dark:hover:bg-bakery-gold text-white dark:text-bakery-dark font-bold rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        <span>Confirm & Send Order Direct</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER SUCCESS SCREEN OVERLAY -->
+    <div id="success-overlay" class="fixed inset-0 bg-black/80 z-[4000] backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-cream-50 dark:bg-bakery-dark max-w-lg w-full rounded-2xl p-8 shadow-2xl text-center relative border border-cream-200 dark:border-bakery-brown">
+            <!-- Animated Custom SVG Check -->
+            <div class="w-24 h-24 bg-cream-100 dark:bg-[#1C120C] rounded-full mx-auto flex items-center justify-center mb-6 border border-bakery-softGold">
+                <svg class="w-12 h-12 text-bakery-softGold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path class="animate-check" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <h2 class="font-serif text-3xl font-bold text-bakery-brown dark:text-cream-100">Order Placed Successfully!</h2>
+            <p class="text-bakery-lightBrown dark:text-cream-300 mt-2 text-sm sm:text-base">Your details have been registered into the oven pipeline.</p>
+            
+            <div class="mt-6 p-4 rounded-xl bg-cream-100 dark:bg-[#1A110B] text-left text-sm space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-bakery-lightBrown">Order Reference ID:</span>
+                    <span id="success-ref-id" class="font-bold text-bakery-brown dark:text-cream-100">#EPI-10492</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-bakery-lightBrown">Registered Recipient:</span>
+                    <span id="success-recipient" class="font-bold text-bakery-brown dark:text-cream-100">Name</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-bakery-lightBrown">Estimated Arrival:</span>
+                    <span class="font-bold text-green-600 dark:text-green-400">Tomorrow, 7:30 AM</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-bakery-lightBrown">Grand Total:</span>
+                    <span id="success-amount" class="font-bold text-bakery-softGold">$0.00</span>
+                </div>
+            </div>
+
+            <!-- Email Notification Feedback Status -->
+            <div id="email-success-status" class="mt-4 p-3 rounded-lg text-xs font-semibold">
+                <!-- Content set by Javascript -->
+            </div>
+
+            <button onclick="closeSuccessScreen()" class="mt-8 w-full py-3.5 bg-bakery-brown dark:bg-bakery-softGold text-white dark:text-bakery-dark font-bold rounded-full hover:bg-bakery-lightBrown transition-all">
+                Let's Bake Something Else
+            </button>
+        </div>
+    </div>
+
+    <!-- EMAILJS CONFIGURATION MODAL -->
+    <div id="config-overlay" class="fixed inset-0 bg-black/60 z-[5000] backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cream-50 dark:bg-bakery-dark max-w-md w-full rounded-2xl p-6 sm:p-8 shadow-2xl relative border border-cream-200 dark:border-bakery-brown" onclick="event.stopPropagation()">
+            <button onclick="closeConfigModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-cream-200 dark:hover:bg-bakery-brown text-bakery-brown dark:text-cream-100 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2 text-bakery-softGold">
+                    <i data-lucide="mail" class="w-6 h-6"></i>
+                    <h3 class="font-serif text-2xl font-bold text-bakery-brown dark:text-cream-100">Setup EmailJS Inbox</h3>
+                </div>
+                <p class="text-xs text-bakery-lightBrown dark:text-cream-300 leading-relaxed">
+                    Connect this frontend application straight to your email account without a server. Once keys are configured, checkout submissions will trigger direct email notifications to the admin and user.
+                </p>
+
+                <!-- Configuration inputs -->
+                <div class="space-y-3 pt-2">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-bakery-lightBrown dark:text-cream-300 mb-1" for="emailjs-public-key">Public Key</label>
+                        <input type="text" id="emailjs-public-key" placeholder="Enter Public Key (User ID)" 
+                               class="w-full px-3 py-2.5 text-sm rounded-lg border border-cream-300 dark:border-bakery-brown bg-cream-50 dark:bg-bakery-dark text-bakery-brown dark:text-cream-100 outline-none focus:ring-1 focus:ring-bakery-softGold">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-bakery-lightBrown dark:text-cream-300 mb-1" for="emailjs-service-id">Service ID</label>
+                        <input type="text" id="emailjs-service-id" placeholder="Enter Service ID (e.g., service_abc123)" 
+                               class="w-full px-3 py-2.5 text-sm rounded-lg border border-cream-300 dark:border-bakery-brown bg-cream-50 dark:bg-bakery-dark text-bakery-brown dark:text-cream-100 outline-none focus:ring-1 focus:ring-bakery-softGold">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-bakery-lightBrown dark:text-cream-300 mb-1" for="emailjs-template-id">Template ID</label>
+                        <input type="text" id="emailjs-template-id" placeholder="Enter Template ID (e.g., template_xyz456)" 
+                               class="w-full px-3 py-2.5 text-sm rounded-lg border border-cream-300 dark:border-bakery-brown bg-cream-50 dark:bg-bakery-dark text-bakery-brown dark:text-cream-100 outline-none focus:ring-1 focus:ring-bakery-softGold">
+                    </div>
+                </div>
+
+                <div class="bg-cream-100 dark:bg-[#1A110B] p-3 rounded-lg text-xs space-y-1 text-bakery-lightBrown dark:text-cream-300 border border-cream-200 dark:border-bakery-brown">
+                    <span class="font-bold block text-bakery-brown dark:text-cream-100">Setup Template Variables inside EmailJS:</span>
+                    <span class="block">• <code class="bg-cream-200 dark:bg-bakery-brown px-1 rounded">{{customer_name}}</code>, <code class="bg-cream-200 dark:bg-bakery-brown px-1 rounded">{{customer_phone}}</code></span>
+                    <span class="block">• <code class="bg-cream-200 dark:bg-bakery-brown px-1 rounded">{{delivery_address}}</code>, <code class="bg-cream-200 dark:bg-bakery-brown px-1 rounded">{{order_items}}</code></span>
+                    <span class="block">• <code class="bg-cream-200 dark:bg-bakery-brown px-1 rounded">{{grand_total}}</code>, <code class="bg-cream-200 dark:bg-bakery-brown px-1 rounded">{{order_notes}}</code></span>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button onclick="saveEmailJSConfig()" class="flex-1 py-3 bg-bakery-brown dark:bg-bakery-softGold text-white dark:text-bakery-dark font-bold text-sm rounded-xl hover:bg-bakery-lightBrown transition-all">
+                        Save Keys & Enable
+                    </button>
+                    <button onclick="clearEmailJSConfig()" class="px-4 py-3 bg-red-100 text-red-700 font-bold text-sm rounded-xl hover:bg-red-200 transition-all">
+                        Reset Defaults
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BEAUTIFUL BRAND FOOTER -->
+    <footer class="bg-cream-200 dark:bg-bakery-dark border-t border-cream-300 dark:border-bakery-brown mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="space-y-4">
+                <span class="text-3xl font-serif font-bold text-bakery-brown dark:text-bakery-softGold tracking-wide">L'Épi.</span>
+                <p class="text-sm text-bakery-lightBrown dark:text-cream-300 leading-relaxed">
+                    Upholding the standard of traditional French baking methods. Everything we supply is hand-kneaded, fermented without additives, and stone-baked with passion.
+                </p>
+                <div class="flex space-x-3 text-bakery-softGold">
+                    <a href="#" class="p-2 bg-cream-50 dark:bg-bakery-brown rounded-full hover:scale-110 transition-transform"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="p-2 bg-cream-50 dark:bg-bakery-brown rounded-full hover:scale-110 transition-transform"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" class="p-2 bg-cream-50 dark:bg-bakery-brown rounded-full hover:scale-110 transition-transform"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg font-bold text-bakery-brown dark:text-cream-100 mb-4">Our Boulangeries</h4>
+                <ul class="space-y-2 text-sm text-bakery-lightBrown dark:text-cream-300">
+                    <li>📍 42 Rue de l'Université, Paris</li>
+                    <li>📍 104 West Broad, New York</li>
+                    <li>📍 77 Sourdough Ave, San Francisco</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg font-bold text-bakery-brown dark:text-cream-100 mb-4">Opening Hours</h4>
+                <ul class="space-y-2 text-sm text-bakery-lightBrown dark:text-cream-300">
+                    <li>Mon - Fri: <span class="font-semibold text-bakery-brown dark:text-cream-50">6:00 AM - 6:00 PM</span></li>
+                    <li>Sat - Sun: <span class="font-semibold text-bakery-brown dark:text-cream-50">7:00 AM - 4:00 PM</span></li>
+                    <li class="text-xs text-bakery-softGold">Note: Best items go early in the morning!</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg font-bold text-bakery-brown dark:text-cream-100 mb-4">EmailJS API Status</h4>
+                <div id="email-status-widget" class="p-4 rounded-xl bg-cream-50 dark:bg-[#1A110B] space-y-2 border border-cream-300 dark:border-bakery-brown">
+                    <!-- Status dynamic content -->
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-cream-300 dark:border-bakery-brown py-6 text-center text-xs text-bakery-lightBrown dark:text-cream-300">
+            <p>© 2026 Maison de L'Épi. All rights reserved. Handcrafted premium design.</p>
+        </div>
+    </footer>
+
+    <!-- STATE ENGINE & BAKERY CONTROLLER -->
+    <script>
+        // MOCK DATABASE OF PREMIUM DELICACIES WITH SVGS
+        const BAKERY_PRODUCTS = [
+            {
+                id: 'epi-croissant',
+                name: 'Classic Butter Croissant',
+                category: 'Viennoiserie',
+                price: 4.50,
+                rating: 4.9,
+                featured: true,
+                badge: 'Award Winner',
+                description: 'Laminated with pure Normandy butter for exactly 81 flaky, melt-in-your-mouth golden pastry layers.',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 55 C25 35, 75 35, 80 55 C70 65, 30 65, 20 55 Z" fill="#D4AF37" />
+                        <path d="M30 50 C35 38, 65 38, 70 50 C60 58, 40 58, 30 50 Z" fill="#C5A059" />
+                        <path d="M40 45 C43 39, 57 39, 60 45 C55 52, 45 52, 40 45 Z" fill="#4A3525" opacity="0.8" />
+                        <path d="M15 55 Q20 53, 25 55 Q23 58, 15 55 Z" fill="#8B5E3C" />
+                        <path d="M85 55 Q80 53, 75 55 Q77 58, 85 55 Z" fill="#8B5E3C" />
+                      </svg>`
+            },
+            {
+                id: 'epi-sourdough',
+                name: 'Signature Pain de Campagne',
+                category: 'Sourdough',
+                price: 8.50,
+                rating: 5.0,
+                featured: true,
+                badge: '36hr Rise',
+                description: 'Traditional slow-fermented wheat, rye flour blend. Features a thick crackling mahogany crust and custardy crumb.',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="50" cy="50" rx="40" ry="28" fill="#8B5E3C" />
+                        <ellipse cx="50" cy="50" rx="35" ry="22" fill="#D4AF37" />
+                        <!-- Bread scores / slashes -->
+                        <path d="M25 45 C35 48, 65 48, 75 45" stroke="#4A3525" stroke-width="3" stroke-linecap="round" />
+                        <path d="M25 55 C35 58, 65 58, 75 55" stroke="#4A3525" stroke-width="3" stroke-linecap="round" />
+                        <path d="M35 35 C42 38, 58 38, 65 35" stroke="#4A3525" stroke-width="2" stroke-linecap="round" />
+                      </svg>`
+            },
+            {
+                id: 'epi-macarons',
+                name: 'Salted Caramel Macaron Set',
+                category: 'Patisserie',
+                price: 12.00,
+                rating: 4.8,
+                featured: true,
+                badge: 'French Classic',
+                description: 'Set of 6 delicate almond shells filled with fleur de sel salted caramel buttercream ganache.',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Top Shell -->
+                        <rect x="25" y="25" width="50" height="20" rx="10" fill="#C5A059" />
+                        <rect x="25" y="42" width="50" height="4" rx="2" fill="#8B5E3C" />
+                        <!-- Cream center -->
+                        <rect x="27" y="45" width="46" height="10" rx="3" fill="#FFF" opacity="0.9" />
+                        <rect x="30" y="48" width="40" height="4" fill="#D4AF37" />
+                        <!-- Bottom Shell -->
+                        <rect x="25" y="55" width="50" height="20" rx="10" fill="#C5A059" />
+                        <rect x="25" y="54" width="50" height="4" rx="2" fill="#8B5E3C" />
+                      </svg>`
+            },
+            {
+                id: 'epi-tart',
+                name: 'Glazed Citron Tart',
+                category: 'Tarts',
+                price: 6.75,
+                rating: 4.7,
+                featured: false,
+                badge: 'Zesty Finish',
+                description: 'Bright lemon curd nestled in an all-butter shortbread sweet pastry shell, crowned with meringue drops.',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="38" fill="#8B5E3C" />
+                        <circle cx="50" cy="50" r="33" fill="#D4AF37" />
+                        <circle cx="50" cy="50" r="30" fill="#FFEB3B" />
+                        <!-- Meringue drops -->
+                        <circle cx="35" cy="35" r="5" fill="#FFF" />
+                        <circle cx="65" cy="35" r="5" fill="#FFF" />
+                        <circle cx="50" cy="65" r="5" fill="#FFF" />
+                        <circle cx="35" cy="55" r="4" fill="#FFF" />
+                        <circle cx="65" cy="55" r="4" fill="#FFF" />
+                        <!-- Little gold dust stars -->
+                        <circle cx="50" cy="35" r="2" fill="#D4AF37" />
+                        <circle cx="45" cy="50" r="2" fill="#D4AF37" />
+                      </svg>`
+            },
+            {
+                id: 'epi-choc-gateau',
+                name: 'Decadent Ganache Gateau',
+                category: 'Patisserie',
+                price: 16.50,
+                rating: 4.9,
+                featured: false,
+                badge: 'Chef Choice',
+                description: 'Alternating layers of rich moist dark cacao sponge and whipped Belgian chocolate cream coating.',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="20" y="30" width="60" height="50" rx="4" fill="#4A3525" />
+                        <rect x="20" y="30" width="60" height="12" fill="#1C120C" />
+                        <!-- Cake Stripe layers -->
+                        <line x1="20" y1="50" x2="80" y2="50" stroke="#FFF" stroke-width="3" opacity="0.8" />
+                        <line x1="20" y1="65" x2="80" y2="65" stroke="#D4AF37" stroke-width="3" />
+                        <!-- Topping strawberry -->
+                        <path d="M50 20 C45 20, 42 27, 50 30 C58 27, 55 20, 50 20" fill="#E53935" />
+                      </svg>`
+            },
+            {
+                id: 'epi-olive',
+                name: 'Kalamata Olive Sourdough',
+                category: 'Sourdough',
+                price: 9.00,
+                rating: 4.8,
+                featured: false,
+                badge: 'Savory Loaf',
+                description: 'Laced with salty, oil-cured organic Greek olives and roasted rosemary springs inside a moist sourdough.',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="50" cy="50" rx="38" ry="26" fill="#8B5E3C" />
+                        <ellipse cx="50" cy="50" rx="33" ry="20" fill="#C5A059" />
+                        <!-- Olive pieces embedded -->
+                        <ellipse cx="38" cy="45" rx="3" ry="5" fill="#1C120C" />
+                        <ellipse cx="55" cy="55" rx="5" ry="3" fill="#1C120C" />
+                        <ellipse cx="62" cy="42" rx="4" ry="4" fill="#1C120C" />
+                        <!-- Rosemary lines -->
+                        <line x1="30" y1="40" x2="40" y2="35" stroke="#4A3525" stroke-width="2" />
+                        <line x1="45" y1="60" x2="52" y2="52" stroke="#4A3525" stroke-width="2" />
+                      </svg>`
+            },
+            {
+                id: 'epi-choc-croissant',
+                name: 'Pain au Chocolat Supreme',
+                category: 'Viennoiserie',
+                price: 5.00,
+                rating: 4.9,
+                featured: false,
+                badge: 'Flaky Chocolate',
+                description: 'Rich dark Valrhona chocolate rods enveloped inside crisp laminated pastry. Golden baked.',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="22" y="32" width="56" height="36" rx="8" fill="#D4AF37" />
+                        <rect x="30" y="32" width="40" height="36" fill="#C5A059" />
+                        <!-- Chocolate visible drops on the sides -->
+                        <circle cx="22" cy="45" r="4" fill="#4A3525" />
+                        <circle cx="22" cy="55" r="4" fill="#4A3525" />
+                        <circle cx="78" cy="45" r="4" fill="#4A3525" />
+                        <circle cx="78" cy="55" r="4" fill="#4A3525" />
+                        <!-- Lamination Lines -->
+                        <path d="M35 32 Q40 40, 45 32" stroke="#4A3525" stroke-width="2" fill="none" />
+                        <path d="M45 32 Q50 40, 55 32" stroke="#4A3525" stroke-width="2" fill="none" />
+                        <path d="M55 32 Q60 40, 65 32" stroke="#4A3525" stroke-width="2" fill="none" />
+                      </svg>`
+            },
+            {
+                id: 'epi-raspberry-tart',
+                name: 'Wild Raspberry Pistachio Tart',
+                category: 'Tarts',
+                price: 7.25,
+                rating: 5.0,
+                featured: false,
+                badge: 'Premium Berries',
+                description: 'Sweet tart shell layer filled with bright raspberry reduction and ground Sicilian pistachio cream filling.',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="38" fill="#8B5E3C" />
+                        <circle cx="50" cy="50" r="33" fill="#D4AF37" />
+                        <circle cx="50" cy="50" r="29" fill="#4CAF50" opacity="0.6" /> <!-- Pistachio -->
+                        <!-- Raspberry circles clustered -->
+                        <circle cx="42" cy="42" r="5" fill="#E91E63" />
+                        <circle cx="50" cy="40" r="5" fill="#E91E63" />
+                        <circle cx="58" cy="42" r="5" fill="#E91E63" />
+                        <circle cx="40" cy="50" r="5" fill="#E91E63" />
+                        <circle cx="50" cy="50" r="5" fill="#D4AF37" />
+                        <circle cx="60" cy="50" r="5" fill="#E91E63" />
+                        <circle cx="45" cy="58" r="5" fill="#E91E63" />
+                        <circle cx="55" cy="58" r="5" fill="#E91E63" />
+                      </svg>`
+            }
+        ];
+
+        // LOCAL SYSTEM STATE ENGINE
+        let STATE = {
+            cart: [],
+            theme: 'light',
+            currentCategory: 'All',
+            searchQuery: '',
+            emailjs: {
+                publicKey: '',
+                serviceId: '',
+                templateId: '',
+                configured: false
+            }
+        };
+
+        // DOM ELEMENTS REFERENCE
+        const loadingScreen = document.getElementById('loading-screen');
+        const cartCountBadge = document.getElementById('cart-count');
+        const cartItemsWrapper = document.getElementById('cart-items-wrapper');
+        const cartSubtotalEl = document.getElementById('cart-subtotal');
+        const cartGrandtotalEl = document.getElementById('cart-grandtotal');
+        const checkoutSummaryList = document.getElementById('checkout-summary-list');
+        const checkoutSummarySubtotal = document.getElementById('checkout-summary-subtotal');
+        const checkoutSummaryTotal = document.getElementById('checkout-summary-total');
+
+        // APP BOOTSTRAP INIT
+        window.addEventListener('DOMContentLoaded', () => {
+            // Load state from local storage safely
+            try {
+                const storedCart = localStorage.getItem('epi_cart');
+                if (storedCart) STATE.cart = JSON.parse(storedCart);
+
+                const storedTheme = localStorage.getItem('epi_theme');
+                if (storedTheme) STATE.theme = storedTheme;
+
+                const storedEmailJS = localStorage.getItem('epi_emailjs');
+                if (storedEmailJS) STATE.emailjs = JSON.parse(storedEmailJS);
+            } catch (err) {
+                console.warn('LocalStorage error on initiation: ', err);
+            }
+
+            // Sync visual components
+            applyThemePreference();
+            updateCartUI();
+            renderFeaturedProducts();
+            renderShopProducts();
+            renderEmailJSStatusWidgets();
+            
+            // Hide loading screen smoothly after content generation
+            setTimeout(() => {
+                loadingScreen.classList.add('opacity-0');
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }, 800);
+
+            // Populate form fields with last checkout data if available
+            try {
+                const lastUser = localStorage.getItem('epi_last_user');
+                if (lastUser) {
+                    const parsedUser = JSON.parse(lastUser);
+                    document.getElementById('customer-name').value = parsedUser.name || '';
+                    document.getElementById('customer-mobile').value = parsedUser.phone || '';
+                    document.getElementById('customer-address').value = parsedUser.address || '';
+                }
+            } catch(e) {}
+
+            // Init Lucide Icons globally
+            lucide.createIcons();
+        });
+
+        // VIEW ROUTING
+        function navigateTo(targetPageId) {
+            // Hide all views
+            document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+            
+            // Show active view
+            const activePage = document.getElementById(`page-${targetPageId}`);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+            }
+
+            // Scroll up
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Active Tab header highlights
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.remove('text-bakery-softGold', 'font-semibold');
+            });
+            
+            // Re-render layout changes
+            lucide.createIcons();
+        }
+
+        function scrollToFeatured() {
+            document.getElementById('featured-philosophy').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // TOAST NOTIFICATIONS SERVICE
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-xl shadow-lg flex items-center justify-between gap-3 text-sm font-semibold pointer-events-auto transform translate-y-4 opacity-0 transition-all duration-300 glass-premium border-l-4 ${
+                type === 'success' ? 'border-bakery-softGold text-bakery-brown dark:text-cream-50' : 
+                type === 'error' ? 'border-red-500 text-red-800 dark:text-red-300' : 'border-bakery-brown text-bakery-brown dark:text-cream-50'
+            }`;
+
+            const iconName = type === 'success' ? 'check-circle' : type === 'error' ? 'alert-triangle' : 'info';
+            
+            toast.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <i data-lucide="${iconName}" class="w-5 h-5 flex-shrink-0 ${type === 'success' ? 'text-bakery-softGold' : 'text-red-500'}"></i>
+                    <span>${message}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-xs hover:opacity-75"><i data-lucide="x" class="w-4 h-4"></i></button>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Animate In
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            // Auto Remove Toast
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // THEME MANAGEMENT ENGINE
+        function toggleThemeMode() {
+            STATE.theme = STATE.theme === 'light' ? 'dark' : 'light';
+            localStorage.setItem('epi_theme', STATE.theme);
+            applyThemePreference();
+            showToast(`Switched to ${STATE.theme === 'light' ? 'Day Light' : 'Evening Oven'} Theme`, 'info');
+        }
+
+        function applyThemePreference() {
+            const root = document.documentElement;
+            if (STATE.theme === 'dark') {
+                root.classList.add('dark');
+            } else {
+                root.classList.remove('dark');
+            }
+        }
+
+        // CART LOGIC & STORAGE ENGINE
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-drawer-overlay');
+            if (open) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function addToCart(productId, notifyUser = true) {
+            const product = BAKERY_PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = STATE.cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                STATE.cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    svg: product.svg,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            if (notifyUser) {
+                showToast(`"${product.name}" added to your batch!`);
+            }
+        }
+
+        function updateCartQty(productId, amount) {
+            const item = STATE.cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.qty += amount;
+            if (item.qty <= 0) {
+                removeFromCart(productId);
+            } else {
+                updateCartUI();
+            }
+        }
+
+        function removeFromCart(productId) {
+            const itemIndex = STATE.cart.findIndex(i => i.id === productId);
+            if (itemIndex > -1) {
+                const name = STATE.cart[itemIndex].name;
+                STATE.cart.splice(itemIndex, 1);
+                updateCartUI();
+                showToast(`Removed "${name}" from your batch`, 'info');
+            }
+        }
+
+        function updateCartUI() {
+            // Save state
+            localStorage.setItem('epi_cart', JSON.stringify(STATE.cart));
+
+            // Total cart badge update
+            const totalCount = STATE.cart.reduce((sum, item) => sum + item.qty, 0);
+            cartCountBadge.textContent = totalCount;
+            
+            // Visual pop animation on cart count
+            cartCountBadge.classList.remove('scale-90');
+            cartCountBadge.classList.add('scale-125');
+            setTimeout(() => {
+                cartCountBadge.classList.remove('scale-125');
+                cartCountBadge.classList.add('scale-90');
+            }, 150);
+
+            // Populate items inside drawer
+            if (STATE.cart.length === 0) {
+                cartItemsWrapper.innerHTML = `
+                    <div class="h-64 flex flex-col items-center justify-center text-center opacity-85">
+                        <i data-lucide="shopping-bag" class="w-16 h-16 text-bakery-softGold/60 mb-3 animate-pulse"></i>
+                        <h4 class="font-serif font-semibold text-lg text-bakery-brown dark:text-cream-100">Your Oven Batch is Empty</h4>
+                        <p class="text-xs text-bakery-lightBrown dark:text-cream-300 mt-1 max-w-xs">Return to our Artisanal Menu and select delicious pastries ready for home delivery.</p>
+                        <button onclick="toggleCartDrawer(false); navigateTo('shop')" class="mt-4 px-5 py-2 rounded-full bg-bakery-brown dark:bg-bakery-softGold text-white dark:text-bakery-dark text-xs font-semibold">Browse Delicacies</button>
+                    </div>
+                `;
+                // Disable Checkout Button
+                document.getElementById('checkout-cta-btn').disabled = true;
+                document.getElementById('checkout-cta-btn').classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                cartItemsWrapper.innerHTML = STATE.cart.map(item => `
+                    <div class="flex items-center justify-between p-3.5 rounded-xl bg-cream-100 dark:bg-[#1C120C] border border-cream-200 dark:border-bakery-brown transition-all">
+                        <div class="w-12 h-12 bg-cream-200 dark:bg-bakery-brown rounded-lg flex-shrink-0 p-1 flex items-center justify-center">
+                            ${item.svg}
+                        </div>
+                        <div class="flex-1 ml-3.5">
+                            <h4 class="font-serif font-bold text-sm text-bakery-brown dark:text-cream-50 leading-tight">${item.name}</h4>
+                            <span class="text-xs text-bakery-softGold font-medium">$${item.price.toFixed(2)} each</span>
+                        </div>
+                        <!-- Quantity Control Panel -->
+                        <div class="flex items-center space-x-2 bg-cream-50 dark:bg-bakery-dark rounded-full border border-cream-300 dark:border-bakery-brown py-1 px-2.5">
+                            <button onclick="updateCartQty('${item.id}', -1)" class="text-bakery-brown dark:text-cream-100 hover:text-bakery-softGold font-bold text-sm"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                            <span class="text-xs font-bold w-4 text-center text-bakery-brown dark:text-cream-50">${item.qty}</span>
+                            <button onclick="updateCartQty('${item.id}', 1)" class="text-bakery-brown dark:text-cream-100 hover:text-bakery-softGold font-bold text-sm"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                        <button onclick="removeFromCart('${item.id}')" class="ml-2.5 p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-full transition-colors">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+                // Enable Checkout Button
+                document.getElementById('checkout-cta-btn').disabled = false;
+                document.getElementById('checkout-cta-btn').classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            // Calculation of prices
+            const subtotal = STATE.cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            cartGrandtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+            lucide.createIcons();
+        }
+
+        // FILTER & SEARCH LOGIC
+        function filterCategory(category) {
+            STATE.currentCategory = category;
+            
+            // Toggle active tabs styling
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-bakery-brown', 'text-white', 'dark:bg-bakery-softGold', 'dark:text-bakery-dark', 'shadow-sm');
+                btn.classList.add('bg-cream-100', 'text-bakery-brown', 'dark:bg-[#1A110B]', 'dark:text-cream-300');
+            });
+
+            const activeBtn = document.getElementById(`cat-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-cream-100', 'text-bakery-brown', 'dark:bg-[#1A110B]', 'dark:text-cream-300');
+                activeBtn.classList.add('active', 'bg-bakery-brown', 'text-white', 'dark:bg-bakery-softGold', 'dark:text-bakery-dark', 'shadow-sm');
+            }
+
+            renderShopProducts();
+        }
+
+        function handleSearch(event) {
+            STATE.searchQuery = event.target.value.trim().toLowerCase();
+            renderShopProducts();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-bar').value = '';
+            STATE.searchQuery = '';
+            filterCategory('All');
+        }
+
+        // CARD GENERATORS & RENDER ENGINE
+        function createProductCardHTML(p) {
+            return `
+                <div class="premium-hover flex flex-col justify-between p-5 bg-cream-100 dark:bg-[#1C120C] border border-cream-200 dark:border-bakery-brown rounded-2xl relative">
+                    ${p.badge ? `
+                        <span class="absolute top-4 left-4 z-10 px-2.5 py-1 bg-bakery-softGold text-white text-[10px] font-extrabold uppercase tracking-widest rounded-full shadow-sm">
+                            ${p.badge}
+                        </span>
+                    ` : ''}
+                    
+                    <!-- Decorative Floating Illustration with fallback icon -->
+                    <div class="h-44 flex items-center justify-center p-4 bg-cream-200/50 dark:bg-bakery-dark/50 rounded-xl mb-4 relative overflow-hidden">
+                        <div class="w-32 h-32 flex items-center justify-center relative z-10">
+                            ${p.svg}
+                        </div>
+                        <button onclick="openQuickView('${p.id}')" class="absolute bottom-3 right-3 p-2 bg-cream-50 hover:bg-bakery-softGold text-bakery-brown hover:text-white rounded-full shadow-sm transition-all" title="Quick View Spec Sheet">
+                            <i data-lucide="eye" class="w-4.5 h-4.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Description Meta -->
+                    <div class="space-y-1">
+                        <span class="text-[10px] uppercase tracking-widest text-bakery-softGold font-bold">${p.category}</span>
+                        <h3 class="font-serif font-bold text-lg text-bakery-brown dark:text-cream-100 hover:text-bakery-lightBrown cursor-pointer" onclick="openQuickView('${p.id}')">${p.name}</h3>
+                        <p class="text-xs text-bakery-lightBrown dark:text-cream-300 line-clamp-2">${p.description}</p>
+                    </div>
+
+                    <!-- Action Shelf -->
+                    <div class="flex items-center justify-between pt-4 mt-4 border-t border-cream-200 dark:border-bakery-brown">
+                        <span class="text-lg font-serif font-black text-bakery-brown dark:text-bakery-softGold">$${p.price.toFixed(2)}</span>
+                        <button onclick="addToCart('${p.id}')" class="flex items-center gap-1.5 px-4 py-2 bg-bakery-brown dark:bg-bakery-softGold hover:bg-bakery-lightBrown dark:hover:bg-bakery-gold text-white dark:text-bakery-dark rounded-full text-xs font-bold transition-all shadow-sm">
+                            <i data-lucide="shopping-basket" class="w-3.5 h-3.5"></i> Add
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFeaturedProducts() {
+            const container = document.getElementById('home-featured-grid');
+            const featuredList = BAKERY_PRODUCTS.filter(p => p.featured);
+            container.innerHTML = featuredList.map(createProductCardHTML).join('');
+            lucide.createIcons();
+        }
+
+        function renderShopProducts() {
+            const container = document.getElementById('shop-products-grid');
+            const emptyFallback = document.getElementById('shop-empty');
+
+            let filtered = BAKERY_PRODUCTS;
+
+            // Apply category filter
+            if (STATE.currentCategory !== 'All') {
+                filtered = filtered.filter(p => p.category === STATE.currentCategory);
+            }
+
+            // Apply Search Query filter
+            if (STATE.searchQuery) {
+                filtered = filtered.filter(p => p.name.toLowerCase().includes(STATE.searchQuery) || p.description.toLowerCase().includes(STATE.searchQuery));
+            }
+
+            // Condition Check
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyFallback.classList.remove('hidden');
+            } else {
+                emptyFallback.classList.add('hidden');
+                container.innerHTML = filtered.map(createProductCardHTML).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // QUICK VIEW MODAL SERVICES
+        function openQuickView(productId) {
+            const product = BAKERY_PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('quick-tag').textContent = product.badge || 'Artisanal Made';
+            document.getElementById('quick-category').textContent = product.category;
+            document.getElementById('quick-title').textContent = product.name;
+            document.getElementById('quick-description').textContent = product.description;
+            document.getElementById('quick-price').textContent = `$${product.price.toFixed(2)}`;
+            document.getElementById('quick-svg-holder').innerHTML = product.svg;
+
+            const addBtn = document.getElementById('quick-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeQuickView();
+            };
+
+            const overlay = document.getElementById('quick-view-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeQuickView() {
+            const overlay = document.getElementById('quick-view-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        // CHECKOUT & COMPOSITE ACTIONS
+        function openCheckoutSection() {
+            // Check if cart has items
+            if (STATE.cart.length === 0) {
+                showToast('Add premium delicacies to your batch before checking out!', 'error');
+                return;
+            }
+
+            // Hide normal shopping drawer
+            toggleCartDrawer(false);
+
+            // Calculate values
+            const subtotal = STATE.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            // Populating Checkout Order Summary UI
+            checkoutSummaryList.innerHTML = STATE.cart.map(item => `
+                <div class="flex items-center justify-between text-sm py-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 bg-cream-200 dark:bg-bakery-brown font-bold text-xs rounded">${item.qty}x</span>
+                        <span class="text-bakery-brown dark:text-cream-100">${item.name}</span>
+                    </div>
+                    <span class="font-semibold text-bakery-brown dark:text-cream-50">$${(item.price * item.qty).toFixed(2)}</span>
+                </div>
+            `).join('');
+
+            checkoutSummarySubtotal.textContent = `$${subtotal.toFixed(2)}`;
+            checkoutSummaryTotal.textContent = `$${subtotal.toFixed(2)}`;
+
+            // Display checkout modal
+            const overlay = document.getElementById('checkout-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeCheckoutSection() {
+            const overlay = document.getElementById('checkout-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        // SUBMISSION & EmailJS INTEGRATION ENGINE
+        function handleCheckoutSubmission(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-mobile').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const notes = document.getElementById('customer-notes').value.trim() || 'No specific notes provided.';
+
+            if (!name || !phone || !address) {
+                showToast('Please verify all required delivery fields are completed!', 'error');
+                return;
+            }
+
+            // Save user profile state into LocalStorage for future automation convenience
+            const userProfile = { name, phone, address };
+            localStorage.setItem('epi_last_user', JSON.stringify(userProfile));
+
+            // Compute total details
+            const subtotal = STATE.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const refId = `EPI-${Math.floor(10000 + Math.random() * 90000)}`;
+
+            // Formulate ordered items string summary
+            const formattedItemsList = STATE.cart.map(item => `${item.name} (Qty: ${item.qty}) [Subtotal: $${(item.price * item.qty).toFixed(2)}]`).join('\n');
+
+            // Save order history details
+            const orderRecord = {
+                refId,
+                recipient: name,
+                amount: `$${subtotal.toFixed(2)}`,
+                items: formattedItemsList,
+                time: new Date().toLocaleString()
+            };
+            localStorage.setItem('epi_last_order', JSON.stringify(orderRecord));
+
+            // Trigger actual EmailJS transmission if keys are present
+            const statusBox = document.getElementById('email-success-status');
+            
+            if (STATE.emailjs.configured) {
+                // Configure template params object
+                const templateParams = {
+                    customer_name: name,
+                    customer_phone: phone,
+                    delivery_address: address,
+                    order_items: formattedItemsList,
+                    grand_total: `$${subtotal.toFixed(2)}`,
+                    order_notes: notes,
+                    order_reference: refId
+                };
+
+                // Trigger sending sequence
+                emailjs.send(STATE.emailjs.serviceId, STATE.emailjs.templateId, templateParams)
+                    .then(() => {
+                        statusBox.className = "mt-4 p-3 rounded-lg text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300 border border-green-300";
+                        statusBox.innerHTML = `📬 Email Confirmation successfully sent to Baker Registry!`;
+                    })
+                    .catch((error) => {
+                        console.error('EmailJS Error details: ', error);
+                        statusBox.className = "mt-4 p-3 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-300";
+                        statusBox.innerHTML = `⚠️ Order registered, but delivery email failed: ${error.text || 'Check console logs'}.`;
+                    });
+            } else {
+                // Normal simulated environment backup feedback
+                statusBox.className = "mt-4 p-3 rounded-lg text-xs font-semibold bg-cream-200 text-bakery-brown dark:bg-bakery-brown dark:text-cream-300 border border-bakery-softGold";
+                statusBox.innerHTML = `🍪 Offline Sandbox Mode: Order details simulated. Set up EmailJS in footer/menu to trigger real email dispatches.`;
+            }
+
+            // Set up values on success screen overlay
+            document.getElementById('success-ref-id').textContent = `#${refId}`;
+            document.getElementById('success-recipient').textContent = name;
+            document.getElementById('success-amount').textContent = `$${subtotal.toFixed(2)}`;
+
+            // Clear Cart & reset storage
+            STATE.cart = [];
+            updateCartUI();
+
+            // Clear specific form variables
+            document.getElementById('customer-notes').value = '';
+
+            // Toggle screens
+            closeCheckoutSection();
+            const successOverlay = document.getElementById('success-overlay');
+            successOverlay.classList.remove('hidden');
+            successOverlay.classList.add('flex');
+        }
+
+        function closeSuccessScreen() {
+            const successOverlay = document.getElementById('success-overlay');
+            successOverlay.classList.add('hidden');
+            successOverlay.classList.remove('flex');
+            navigateTo('home');
+        }
+
+        // EMAILJS DYNAMIC CONFIGURATION CONTROLLER
+        function openConfigModal() {
+            document.getElementById('emailjs-public-key').value = STATE.emailjs.publicKey || '';
+            document.getElementById('emailjs-service-id').value = STATE.emailjs.serviceId || '';
+            document.getElementById('emailjs-template-id').value = STATE.emailjs.templateId || '';
+
+            const overlay = document.getElementById('config-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function closeConfigModal() {
+            const overlay = document.getElementById('config-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        function saveEmailJSConfig() {
+            const pubKey = document.getElementById('emailjs-public-key').value.trim();
+            const servId = document.getElementById('emailjs-service-id').value.trim();
+            const tempId = document.getElementById('emailjs-template-id').value.trim();
+
+            if (!pubKey || !servId || !tempId) {
+                showToast('All fields are required to establish an active EmailJS API link!', 'error');
+                return;
+            }
+
+            STATE.emailjs = {
+                publicKey: pubKey,
+                serviceId: servId,
+                templateId: tempId,
+                configured: true
+            };
+
+            // Save variables to LocalStorage
+            localStorage.setItem('epi_emailjs', JSON.stringify(STATE.emailjs));
+
+            // Initialize connection with script sdk
+            try {
+                emailjs.init({
+                    publicKey: pubKey,
+                });
+                showToast('EmailJS keys initialized and verified successfully!', 'success');
+            } catch(e) {
+                showToast('Error during SDK link initialization.', 'error');
+            }
+
+            closeConfigModal();
+            renderEmailJSStatusWidgets();
+        }
+
+        function clearEmailJSConfig() {
+            STATE.emailjs = {
+                publicKey: '',
+                serviceId: '',
+                templateId: '',
+                configured: false
+            };
+            localStorage.removeItem('epi_emailjs');
+            showToast('EmailJS active settings successfully reverted to simulated sandbox!', 'info');
+            closeConfigModal();
+            renderEmailJSStatusWidgets();
+        }
+
+        function renderEmailJSStatusWidgets() {
+            const footerWidget = document.getElementById('email-status-widget');
+            
+            if (STATE.emailjs.configured) {
+                footerWidget.innerHTML = `
+                    <div class="flex items-center space-x-2 text-green-600 dark:text-green-400">
+                        <span class="h-2.5 w-2.5 bg-green-500 rounded-full animate-ping"></span>
+                        <span class="text-xs font-bold uppercase tracking-wider">Live & Active</span>
+                    </div>
+                    <p class="text-xs text-bakery-lightBrown dark:text-cream-300 mt-1">
+                        Notifications will be dispatched instantly on order placement.
+                    </p>
+                    <button onclick="openConfigModal()" class="w-full mt-2 py-1.5 bg-cream-200 dark:bg-bakery-brown rounded-lg text-xs font-bold text-bakery-brown dark:text-cream-100 hover:scale-[1.02] transition-transform">
+                        Modify API Credentials
+                    </button>
+                `;
+            } else {
+                footerWidget.innerHTML = `
+                    <div class="flex items-center space-x-2 text-amber-500">
+                        <span class="h-2.5 w-2.5 bg-amber-500 rounded-full"></span>
+                        <span class="text-xs font-bold uppercase tracking-wider">Simulated Sandbox</span>
+                    </div>
+                    <p class="text-xs text-bakery-lightBrown dark:text-cream-300 mt-1">
+                        Orders are mock simulated inside browser session. Tap below to link real dispatch logs.
+                    </p>
+                    <button onclick="openConfigModal()" class="w-full mt-2 py-1.5 bg-bakery-softGold text-white rounded-lg text-xs font-bold hover:scale-[1.02] transition-transform shadow-sm">
+                        Configure Live Credentials
+                    </button>
+                `;
+            }
+        }
+
+        // MOBILE SIDEBAR TOGGLE
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
